@@ -7,10 +7,21 @@ Welcome to the FFGear wiki, containing guides, tips, and some info about how the
 
 ---
 
-## Guides
-### Usage Guide
-### Shader Guide
----
-## Discoveries
-### Tile Textures
-### Sphere Textures
+<div>
+    <ul>
+        <li>
+            <a href="https://github.com/kajupe/FFGear/wiki/Guides">Guides</a>
+            <ul>
+                <li><a href="https://github.com/kajupe/FFGear/wiki/Guides#Usage-Guide">Usage Guide</a></li>
+                <li><a href="https://github.com/kajupe/FFGear/wiki/Guides#Shader-Guide">Shader Guide</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="https://github.com/kajupe/FFGear/wiki/Discoveries">Discoveries</a>
+            <ul>
+                <li><a href="https://github.com/kajupe/FFGear/wiki/Discoveries#Tile-Textures">Tile Textures</a></li>
+                <li><a href="https://github.com/kajupe/FFGear/wiki/Discoveries#Sphere-Textures">Sphere Textures</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
