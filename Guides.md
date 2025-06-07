@@ -7,6 +7,14 @@
 
 ## Usage Guide
 How to use the addon!
+<div>
+How to use the addon!
+How to use the addon!
+How to use the addon!
+How to use the addon!
+How to use the addon!
+<img align="right" valign="top" width="100" height="100" src="https://placehold.co/300x300/333/fff?text=Your+Image">
+</div>
 
 ## Shader Guide
 How to use the shader!
