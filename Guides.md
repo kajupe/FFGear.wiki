@@ -7,7 +7,7 @@
 
 ## Usage Guide
 <div>
-<img align="right" width="400rem" alt="A screenshot of the FFGear panel inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/eeeb428a-aaaf-4eb5-ada1-04829b4e6d54">
+<img align="right" width="400rem" alt="A screenshot of the FFGear panel inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/c2d65e31-466f-4f0d-8d3f-689b8fbec47a">
 To the right you'll find a screenshot of what your FFGear panel could look like. Allow me to explain each section:
 &nbsp;
 &nbsp;
@@ -52,13 +52,23 @@ All the way on the left is the **Get Dyes from Meddle** button, which will set y
 &nbsp;  
 &nbsp; 
 
-### 🟠 *Create / Reset Button*
-Meow
+### 🟠 *Linking Dyes*
+Marked in Orange is the Link Dyes area. There aren't any actual buttons here (for now), so the area instead serves to report on which materials are linked to this one. Linking happens between materials that belong to the same gear piece, I call them "variants".
+
+One such example would be on the Pictomancer's Bolero which has two different materials, one for the upper body and one for the coat. Because these are both part of the same piece of gear however they should have the same dyes, so by enabling **Link Dyes** in the Dye area the material will be linked to other variants. It just looks for differences in other material's names, and if it's an exact match except for one alphabetical character then it's considered a variant.
+
+When linked, changing dyes on one will make the same change on all others that are linked to it, and all will have their color ramps updated together. They will also share the same **Auto Update Dyes** status. When linking is turned on, all variant materials will have their settings set to that of the material you did it on.
 &nbsp;  
 &nbsp; 
 
-### 🟣 *Create / Reset Button*
-Meow
+### 🟣 *Update Notice*
+Marked in Purple is the Update notice, which pops up when FFGear detects that a new version has been released here on GitHub. It checks for this when you launch Blender. From here you can see which version you have installed vs. the latest release version, as well as the name of the latest version.
+
+The **Download & Auto-install** button will download the latest release and replace the required files automatically. You will then be asked to quickly restart Blender, with a warning if you have unsaved changes.
+
+If you would rather perform the update manually, the **Open GitHub Page** button will take you to the main page on GitHub.
+
+This area can be disabled in the addon's preferences if you'd rather just stick with one version.
 </div>
 
 ---
