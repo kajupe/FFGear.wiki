@@ -12,15 +12,15 @@ Welcome to the FFGear wiki, containing guides, tips, and some info about how the
         <li>
             <a href="https://github.com/kajupe/FFGear/wiki/Guides">Guides</a>
             <ul>
-                <li><a href="https://github.com/kajupe/FFGear/wiki/Guides#Usage-Guide">Usage Guide</a></li>
-                <li><a href="https://github.com/kajupe/FFGear/wiki/Guides#Shader-Guide">Shader Guide</a></li>
+                <li><a href="https://github.com/kajupe/FFGear/wiki/Guides#usage-guide">Usage Guide</a></li>
+                <li><a href="https://github.com/kajupe/FFGear/wiki/Guides#shader-guide">Shader Guide</a></li>
             </ul>
         </li>
         <li>
             <a href="https://github.com/kajupe/FFGear/wiki/Discoveries">Discoveries</a>
             <ul>
-                <li><a href="https://github.com/kajupe/FFGear/wiki/Discoveries#Tile-Textures">Tile Textures</a></li>
-                <li><a href="https://github.com/kajupe/FFGear/wiki/Discoveries#Sphere-Textures">Sphere Textures</a></li>
+                <li><a href="https://github.com/kajupe/FFGear/wiki/Discoveries#tile-textures">Tile Textures</a></li>
+                <li><a href="https://github.com/kajupe/FFGear/wiki/Discoveries#sphere-textures">Sphere Textures</a></li>
             </ul>
         </li>
     </ul>
