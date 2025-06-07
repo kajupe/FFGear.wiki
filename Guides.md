@@ -39,6 +39,26 @@ Marked in Blue is the Create / Reset material button. Before a material has been
 Hold CTRL to have it only affect selected objects, leaving all others entirely untouched with their materials intact.\
 Hold SHIFT to affect all materials across all selected objects.\
 Hold ALT to perform a hard reset. By default FFGear tries to re-use node groups and textures if they're already in the Blender file, since that's generally desired and will reduce the number of duplicate data in your file. However if you don't want that, a hard reset will always grab the latest version of whatever is on disk without reusing anything. Expect duplicate data to be created, though.
+v
+Marked in Yellow is the dye area, which is the most fun to play around with! Here you can select your two dyes from the full list of 124, as of game-patch 7.2. If more get added it may take a little bit for FFGear to be updated and support the new options.
+
+Below that are four buttons that become visible once your FFGear material has been created, with the main big one being **Update Color Ramps**. This will apply the dyes you have selected to your material. For the sake of optimization not all values in the color ramps are updated, only the ones the dye would actually change. If you hold ALT while pressing this then every value in all color ramps get re-calculated, similar to resetting the material.
+
+However you probably won't have to click **Update Color Ramps** much since to the right of that is the **Auto Update Dyes** button. When toggled on (which it is by default), this will automatically update your material once you select a new dye. If you're on a really old system you might want to disable this to avoid major lag spikes when changing dyes.
+
+To the right of THAT is the **Link Dyes** toggle, which I'll explain further down.
+
+All the way on the left is the **Get Dyes from Meddle** button, which will set your dyes to whatever is stored in the Meddle export. Though if you have a Meddle export this would have already happened when using the **Automatic Meddle Setup**. It's useful if you want to reset your dyes to what they were before.
+&nbsp;  
+&nbsp; 
+
+### 🟠 *Create / Reset Button*
+Meow
+&nbsp;  
+&nbsp; 
+
+### 🟣 *Create / Reset Button*
+Meow
 </div>
 
 ---
