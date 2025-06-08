@@ -117,10 +117,29 @@ These settings control roughness in more detail, which can be useful if you're n
 &nbsp; 
 
 ### 🟠 *Normal & Detailing*
-Meow
+This area controls how Normals behave and the effect of the tile textures!
+
+**Normal Strength** controls the influence of the normal texture, believe it or not.
+
+**Detail Normal Strength** controls the strength of the normals from the tile textures, such as fabric detailing.
+
+**Bump Map** is where you'd plug in your own custom bump map, in case you want to! It behaves just like a normal bump map.
+
+**Bump Strength** is where you control the strength of that custom bump map.
 &nbsp;  
 &nbsp; 
 
 ### 🟣 *Behavior Settings*
-Meow
+These settings adjust more foundational things about how the shader works.
+
+**Perfect Black in Tiles** makes "ambient occlusion" applied by some tile textures be pitch-black, by setting those areas to be a 0-strength emissive shader. This is more accurate to how the game renders it and can be seen on chain-links where the areas between them just become pure black.
+
+**Ancient** is what's internally called COMPATIBILITY. It enables the use of the Diffuse texture which is only really used in very old materials, and changes how some channels behave such as roughness being affected by the specular mix. This is enabled automatically if the material is found to have a diffuse texture.
+
+**Bright Sphere Textures** makes sphere textures, which is an additional way of adding a chrome gloss look and the iridescent effect on some items introduced with Dawntrail, appear in a more game-accurate way. It applies these sphere textures emissively on top of the base material. This will generally look good but can look odd in dark scenes. If this is turned off, the sphere textures will instead be applied to the diffuse component of the shader.
+&nbsp;  
+&nbsp; 
+
+## ⚪ *Good To Know*
+The default values of the shader depends on which type of material it's detected to be. Legacy materials and Ancient materials will automatically have many settings adjusted to something that I've found to generally look nicer on those types of materials. 
 </div>
