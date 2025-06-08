@@ -79,7 +79,7 @@ This area can be disabled in the addon's preferences if you'd rather just stick 
 # Shader Guide
 <div>
 <img align="right" width="400rem" alt="A screenshot of the FFGear shader node inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/c9d7b2d8-faa8-4ae4-8a9e-bfed6e314117">
-To the right you'll find a screenshot of what the FFGear shader node could look like. Allow me to explain each section:
+To the right you'll find a screenshot of what the FFGear shader node looks like when everything is revealed. Allow me to explain each section:
 &nbsp;
 &nbsp;
 
