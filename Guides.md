@@ -5,7 +5,7 @@
 
 ---
 
-## Usage Guide
+# Usage Guide
 <div>
 <img align="right" width="400rem" alt="A screenshot of the FFGear panel inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/c2d65e31-466f-4f0d-8d3f-689b8fbec47a">
 To the right you'll find a screenshot of what your FFGear panel could look like. Allow me to explain each section:
@@ -73,5 +73,5 @@ This area can be disabled in the addon's preferences if you'd rather just stick 
 
 ---
 
-## Shader Guide
+# Shader Guide
 How to use the shader!
