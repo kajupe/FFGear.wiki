@@ -39,7 +39,10 @@ Marked in Blue is the Create / Reset material button. Before a material has been
 Hold CTRL to have it only affect selected objects, leaving all others entirely untouched with their materials intact.\
 Hold SHIFT to affect all materials across all selected objects.\
 Hold ALT to perform a hard reset. By default FFGear tries to re-use node groups and textures if they're already in the Blender file, since that's generally desired and will reduce the number of duplicate data in your file. However if you don't want that, a hard reset will always grab the latest version of whatever is on disk without reusing anything. Expect duplicate data to be created, though.
-v
+&nbsp;  
+&nbsp; 
+
+### 🟡 *Dye Area*
 Marked in Yellow is the dye area, which is the most fun to play around with! Here you can select your two dyes from the full list of 124, as of game-patch 7.2. If more get added it may take a little bit for FFGear to be updated and support the new options.
 
 Below that are four buttons that become visible once your FFGear material has been created, with the main big one being **Update Color Ramps**. This will apply the dyes you have selected to your material. For the sake of optimization not all values in the color ramps are updated, only the ones the dye would actually change. If you hold ALT while pressing this then every value in all color ramps get re-calculated, similar to resetting the material.
@@ -74,4 +77,50 @@ This area can be disabled in the addon's preferences if you'd rather just stick 
 ---
 
 # Shader Guide
-How to use the shader!
+<div>
+<img align="right" width="400rem" alt="A screenshot of the FFGear shader node inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/c9d7b2d8-faa8-4ae4-8a9e-bfed6e314117">
+To the right you'll find a screenshot of what the FFGear shader node could look like. Allow me to explain each section:
+&nbsp;
+&nbsp;
+
+### 🔴 *Hidden Outputs*
+These are the outputs of the shader. Usually only the **BSDF** output is visible since most things can be adjusted using sliders further down, but if you need more control these can be un-hidden using CTRL+H. Note that once un-hidden, re-hiding them can be tricky since that would also hide all of the custom sliders.
+&nbsp;  
+&nbsp; 
+
+### 🟢 *Inputs*
+These are the shader's inputs, and you probably shouldn't touch them. These are getting inputs either from textures or from color ramps with data from the .mtrl file. There are notes about what exactly is in each channel of each color ramp next to them, if you need to know.
+&nbsp;  
+&nbsp; 
+
+### 🔵 *Simple Adjustments*
+These are the settings you are most often going to adjust, and probably should if you want the best results. Very simple things like gamma, saturation, multiplying the roughness metallic and specular, and emissive strength.
+&nbsp;  
+&nbsp; 
+
+### 🟡 *Roughness Behavior*
+These settings control roughness in more detail, which can be useful if you're not happy with the result from just tweaking the roughness multiplication.
+
+**Roughness Control** adjusts some things about how roughness is calculated and has three modes: -1, 1, and 0.\
+**-1** means that roughness is determined only by the data in the Mask texture's Green channel.\
+**1** means that roughness is determined only by the roughness data in the .mtrl data from the color ramps.\
+**0** is a mix of the two, basing it on the texture data but increasing or decreasing roughness based on the .mtrl data. Looks good in most cases.
+
+**Material Rgh Influence** affects how strong that increasing and decreasing is, when **Roughness Control** is 0.
+
+**Detail Roughness Influence** affects how much the tile textures, such as fabric details or scale texturing, are allowed to affect the roughness. This can help increase shine on certain detail types like chain-links.
+
+**Minimum Roughness** sets a smoothed out limit to how low roughness can go, to avoid your gear becoming a mirror in some edge cases. If you want that though, set this to 0. You can also increase it to dull out your material.
+
+**Legacy Roughness Tweak** lowers roughness values in areas where specular values are high. This helps enhance the look of many pre-Dawntrail metals, and is automatically enabled on materials of type characterlegacy.shpk
+&nbsp;  
+&nbsp; 
+
+### 🟠 *Normal & Detailing*
+Meow
+&nbsp;  
+&nbsp; 
+
+### 🟣 *Behavior Settings*
+Meow
+</div>
