@@ -1,6 +1,6 @@
 <br>
 <p align="center">
-<img src="https://github.com/user-attachments/assets/ffe4a3f8-b6ef-43d1-aa15-1abbc29485c0" alt="FFGear Logo" height="60rem">
+<img src="https://raw.githubusercontent.com/kajupe/FFGear/main/images/ffgear_logo_small_centered.png" alt="FFGear Logo" height="60rem">
 </p>
 
 Welcome to the FFGear wiki, containing guides, tips, and some info about how the shader is built since I discovered some things I don't think have been recreated in Blender before so I might as well document them.
