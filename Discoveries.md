@@ -10,8 +10,8 @@ Tile Textures are a type of Array texture that come in two variants, norm(als) a
 There are 64 possible tile textures though not all are in use. The norm and orb variants always pair up, so if you have norm tile 3 you also have orb tile 3.
 
 ### Mapping
-Tile Textures are affected by four values: Scale X, Scale Y, Rotation and Shear.\
-**Scale X and Y** is, much like with the normal *Mapping* node in blender, inverse scale. So larger values mean the texture tiles more times resulting in smaller details.\
+Tile Textures are affected by four values: Scale U, Scale V, Rotation and Shear.\
+**Scale U and V** is, much like with the normal *Mapping* node in blender, inverse scale. So larger values mean the texture tiles more times resulting in smaller details.\
 **Rotation** rotates them all together (shocking I know). This happens around the 0,1 UV coordinate.\
 **Shear** shears them all together (also shocking). The base of this is where V is 1, so the top of the UV coordinates do not move.
 
@@ -24,6 +24,25 @@ An important thing to note is that the values in the .mtrl file are not presente
 2. Convert degrees to radians by multiplying them by pi and dividing by 180. Or use the built in math operation.
 3. Subtract the UV's V channel from 1, then multiply that by the tangent of the shear radians.
 4. Add that to the UV's U channel, then use that as the new U and leave V as-is, use the original input.
+![Tile_Shear_Nodes](https://github.com/user-attachments/assets/bf70304a-1cee-4141-bf7f-618591d11a03)
+
+**Rotation** isn't as bad:
+1. Convert the rotation degrees to radians and invert them by multiplying by -1.
+2. Use that as the Angle in a Vector Rotate node. Its type should be Axis Angle and the Center should be set to (0,1,0) with the Axis at (0,0,1). 
+3. Since its possible to get negative values (which we don't want) Add 2 then Modulo 1, for safety.
+![Tile_Rotate_Nodes](https://github.com/user-attachments/assets/6123b0ce-3ef9-415e-976d-fc29b5a1cb44)
+
+You'll notice that at the start of both of these I subtract 1000. This is because since I'm getting the rotation and sheer values (which can be negative) through color ramps (which can't be negative) I add 1000 in the code before putting it in Blender, knowing I can later subtract 1000 in the material to get my negative values back.
+
+**Scale** is very straightforward:
+1. Scale the vectors using a Mapping node, the scale values are the Scale U and V values as X and Y with no adjustments needed.
+2. Add some large number to avoid negative values, I used 18000.
+3. Modulo by 1
+![Tile_Scale_Nodes](https://github.com/user-attachments/assets/ed3ad2a4-d813-4178-ac1e-b80c1d1aa3d4)
+
+Doing this will give you correctly positioned UV "squares" with regular 0-1 coordinates. I have all the Tile Textures in a one-texture grid, and map those 0-1 coordinates to a smaller slice of that texture depending on which tile I want.\
+You can look at the node groups yourself to gain a better understanding if needed!
+
 
 ### Channel Use
 What the channels are used for
