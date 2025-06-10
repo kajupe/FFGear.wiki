@@ -42,7 +42,8 @@ You'll notice that at the start of both of these I subtract 1000. This is becaus
 
 Doing this will give you correctly positioned UV "squares" with regular 0-1 coordinates. I have all the Tile Textures in a one-texture grid, and map those 0-1 coordinates to a smaller slice of that texture depending on which tile I want.\
 You can look at the node groups yourself to gain a better understanding if needed!
-
+&nbsp;  
+&nbsp;  
 
 ### Channel Use
 What the channels are used for
