@@ -9,7 +9,7 @@
 Tile Textures are a type of Array texture that come in two variants, norm(als) and orb. Different tiles are mapped over different parts of the material to add extra detail such as fabric texturing or chain-links or scales.\
 There are 64 possible tile textures though not all are in use. The norm and orb variants always pair up, so if you have norm tile 3 you also have orb tile 3.
 
-### Mapping
+## Mapping
 Tile Textures are affected by four values: Scale U, Scale V, Rotation and Shear.\
 **Scale U and V** is, much like with the normal *Mapping* node in blender, inverse scale. So larger values mean the texture tiles more times resulting in smaller details.\
 **Rotation** rotates them all together (shocking I know). This happens around the 0,1 UV coordinate.\
@@ -45,16 +45,33 @@ You can look at the node groups yourself to gain a better understanding if neede
 &nbsp;  
 &nbsp;  
 
-### Channel Use
-What the channels are used for
+## Channel Use
+How are the norm and orb textures used in the shader?
+
+To be quite honest, I don't fully know, but with some trial and error (and some educated guessing) I got something working that at least functions similarly enough to be acceptable in my opinion.
+
+If you are unfamiliar with using textures as data, a texture has the channels Red, Green, Blue and Alpha (RGBA), and each is just a value between 0 and 1.
+
+### NORM
+The **R** and **G** channels here are just the normal map, as expected. Just be sure to set the **B** channel to a constant 1 before using it as such. This is combined with the regular normal map for the material? With what formula? I don't know, but a really simple way to combine normal maps is using the Overlay blend mode. FFGear uses a more complicated setup that essentially does the same thing but lets you control the strength of both normal maps, based on [this tutorial](https://www.youtube.com/watch?v=S9sz00l3FqQ).
+
+The **B** and **A** channels have some sort of data in them but I don't know what it's used for, and FFGear just leaves them unused.
+
+### ORB
+The name "ORB" is a bit of a clue since it's similar to "ORM", which is commonly used in 3D graphics and stands for "Occlusion, Roughness, Metallic". So "ORB" is likely "Occlusion, Roughness..." and what seems to be "Blackness".<br>
+FFGear leaves **R** (the Occlusion) unused since I couldn't get it looking very good and didn't find it necessary for a good-looking material.
+
+**G** is used as a roughness-mult, with some kinda formula I cooked up and don't remember why it works anymore. You can see it in the shader if you're curious.
+
+**B** and **A** both have similar-ish looks and **A** is noticeably higher resolution than **B**. FFGear uses both for darkening, as does the game (I think). **B** seems to be darkening that happens always. **A** seems to be darkening that only happens on metallic areas, so no wonder this shit was so hard to figure out when it's that obscure. FFGear uses the metallic value as a factor to blend between **A** if it is metallic and 1 if it's not, then multiplies that with **B**. That is then used as Ambient Occlusion, either on the Diffuse color or after everything else as just a mixed in pitch-black shader, which seems to be how the game does it.
 
 ---
 
 # Sphere Textures
 Sphere Textures are round textures used to add cheap fake reflections, and other effects like iridescence. 
 
-### Mapping
+## Mapping
 How to get their UVs
 
-### Material Use
+## Material Use
 How they're used in the material
