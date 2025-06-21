@@ -71,7 +71,10 @@ FFGear leaves **R** (the Occlusion) unused since I couldn't get it looking very 
 Sphere Textures are round textures used to add cheap fake reflections, and other effects like iridescence. 
 
 ## Mapping
-How to get their UVs
+If you look at one of these spherical images on just a sphere-model in-game, you'll notice that they try to aim themselves slightly away from the center of the screen, and it always faces the camera. So it's very much a screen-space effect that depends on the facing of the geometry, so it's probably using screen-space normals as UVs somehow.
+
+To get these in Blender you can just plug your normal vectors into a **Vector Transform** node converting vectors from World to Camera-space. That places 0,0 in the middle of the object though which won't work for UVs, it's in the range -1 to 1 along both axis now. So just add 1 and divide by 2 to make it usable UV coordinates. That's it!
+![Sphere_UVs_Nodes](https://github.com/user-attachments/assets/7746b42e-9b74-4bad-af99-f903cdd24392)
 
 ## Material Use
-How they're used in the material
+If you turn off all lights in-game you'll still see the sphere textures bright as day, so the game likely just adds them over everything else with no shading (except for accounting for the alpha). Doing the same is really easy in Blender, just using an **Add Shader** node. And mix in transparency afterwards. FFGear also has the option to add it onto the diffuse coloring instead, if you're making a dark scene and the sphere textures look odd.
