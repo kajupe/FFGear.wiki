@@ -78,7 +78,7 @@ This area can be disabled in the addon's preferences if you'd rather just stick 
 
 # Shader Guide
 <div>
-<img align="right" width="400rem" alt="A screenshot of the FFGear shader node inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/c9d7b2d8-faa8-4ae4-8a9e-bfed6e314117">
+<img align="right" width="400rem" alt="A screenshot of the FFGear shader node inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/45950c5e-0aec-4ef2-8313-5d1e88910f08">
 To the right you'll find a screenshot of what the FFGear shader node looks like when everything is revealed. Allow me to explain each section:
 &nbsp;
 &nbsp;
@@ -94,7 +94,7 @@ These are the shader's inputs, and you probably shouldn't touch them. These are 
 &nbsp; 
 
 ### 🔵 *Simple Adjustments*
-These are the settings you are most often going to adjust, and probably should if you want the best results. Very simple things like gamma, saturation, multiplying the roughness metallic and specular, and emissive strength.
+These are the settings you are most often going to adjust, and probably should if you want the best results. Very simple things like gamma, saturation, multiplying the roughness metallic and specular, emissive strength, and IOR.
 &nbsp;  
 &nbsp; 
 
@@ -129,7 +129,16 @@ This area controls how Normals behave and the effect of the tile textures!
 &nbsp;  
 &nbsp; 
 
-### 🟣 *Behavior Settings*
+### 🟣 *Alpha Settings*
+These are the very simple Alpha Settings.
+
+**Override Alpha** is a value between 0 and 1. At 0 the alpha remains unchanged. At 1 the alpha is entirely what you specify in the **Override Alpha Value** socket.
+
+**Final Alpha Mult** multiplies your final alpha, letting you easily make the shader appear completely transparent for example.
+&nbsp;  
+&nbsp; 
+
+### ⚪ *Behavior Settings*
 These settings adjust more foundational things about how the shader works.
 
 **Perfect Black in Tiles** makes "ambient occlusion" applied by some tile textures be pitch-black, by setting those areas to be a 0-strength emissive shader. This is more accurate to how the game renders it and can be seen on chain-links where the areas between them just become pure black.
@@ -140,6 +149,8 @@ These settings adjust more foundational things about how the shader works.
 &nbsp;  
 &nbsp; 
 
-## ⚪ *Good To Know*
-The default values of the shader depends on which type of material it's detected to be. Legacy materials and Ancient materials will automatically have many settings adjusted to something that I've found to generally look nicer on those types of materials. 
+## ⚫ *Good To Know*
+The default values of the shader depends on which type of material it's detected to be. Legacy materials and Ancient materials will automatically have many settings adjusted to something that I've found to generally look nicer on those types of materials.
+
+If you want to modify the default values, you can do so in the *material_library.blend* file which is packaged with the addon. To change the default values of a specific type of shader, you'll need some programming knowledge but you can do it in *operators.py* in the "create_ffgear_material" function, under the label "UPDATE MATERIAL SETTINGS"
 </div>
