@@ -7,7 +7,7 @@
 
 # Usage Guide
 <div>
-<img align="right" width="400rem" alt="A screenshot of the FFGear panel inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/3c26b540-7c6e-4795-bc51-118b1a44cbbe">
+<img align="right" width="400rem" alt="A screenshot of the FFGear panel inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/0bdd8b92-e419-4928-8d37-e727601aa797">
 
 To the right you'll find a screenshot of what your FFGear panel could look like. Allow me to explain each section:
 &nbsp;
@@ -34,12 +34,17 @@ If you have multiple materials using the same textures, such as "\_a\_" and "\_b
 &nbsp;  
 &nbsp; 
 
-### 🔵 *Create / Reset Button*
-Marked in Blue is the Create / Reset material button. Before a material has been created it will read "Create This Material", and it will then switch to "Reset This Material". It does what's on the tin, and sets up an FFGear material using the provided .mtrl file, textures, and the template material that ships with the addon.
+### 🔵 *Setup Buttons*
+Marked in Blue are two buttons, starting with the Create / Reset material button. Before a material has been created it will read "Create This Material", and it will then switch to "Reset This Material". It does what's on the tin, and sets up an FFGear material using the provided .mtrl file, textures, and the template material that ships with the addon.
 
 Hold CTRL to have it only affect selected objects, leaving all others entirely untouched with their materials intact.\
 Hold SHIFT to affect all materials across all selected objects.\
 Hold ALT to perform a hard reset. By default FFGear tries to re-use node groups and textures if they're already in the Blender file, since that's generally desired and will reduce the number of duplicate data in your file. However if you don't want that, a hard reset will always grab the latest version of whatever is on disk without reusing anything. Expect duplicate data to be created, though.
+
+After it is the Offset Along Normals button. This applies a Geometry Node setup to the object that the material is on, offsetting all vertices very slightly along their normals (outwards). This prevents the mesh from perfectly overlapping with itself, which often causes issues when rendering in Cycles. The button also connects the Backface Culling node in the material, if the material doesn't have the RenderBackfaces flag.
+
+Hold Ctrl to skip connecting the Backface Culling node.\
+Hold Shift to affect all selected objects with at least one material using a supported shader type.
 &nbsp;  
 &nbsp; 
 
@@ -81,7 +86,8 @@ This area can be disabled in the addon's preferences if you'd rather just stick 
 
 # Shader Guide
 <div>
-<img align="right" width="400rem" alt="A screenshot of the FFGear shader node inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/45950c5e-0aec-4ef2-8313-5d1e88910f08">
+<img align="right" width="400rem" alt="A screenshot of the FFGear shader node inside Blender, with sections marked in color" src="https://github.com/user-attachments/assets/49332f12-33dc-43a5-8e39-ced9301b1729">
+
 To the right you'll find a screenshot of what the FFGear shader node looks like when everything is revealed. Allow me to explain each section:
 &nbsp;
 &nbsp;
@@ -97,7 +103,9 @@ These are the shader's inputs, and you probably shouldn't touch them. These are 
 &nbsp; 
 
 ### 🔵 *Simple Adjustments*
-These are the settings you are most often going to adjust, and probably should if you want the best results. Very simple things like gamma, saturation, multiplying the roughness metallic and specular, emissive strength, and IOR.
+These are the settings you are most often going to adjust, and probably should if you want the best results. Very simple things like gamma, saturation, multiplying the roughness metallic and specular, emissive strength, IOR, and transmission.
+
+As of update 1.3.0 the **Saturation** slider increases saturation in proportion to how de-saturated the color was before, so things that are already very saturated won't as easily get hyper-saturated. This behavior can be changed in the Behavior Settings tab.
 &nbsp;  
 &nbsp; 
 
@@ -149,6 +157,8 @@ These settings adjust more foundational things about how the shader works.
 **Ancient** is what's internally called COMPATIBILITY. It enables the use of the Diffuse texture which is only really used in very old materials, and changes how some channels behave such as roughness being affected by the specular mix. This is enabled automatically if the material is found to have a diffuse texture.
 
 **Bright Sphere Textures** makes sphere textures, which is an additional way of adding a chrome gloss look and the iridescent effect on some items introduced with Dawntrail, appear in a more game-accurate way. It applies these sphere textures emissively on top of the base material. This will generally look good but can look odd in dark scenes. If this is turned off, the sphere textures will instead be applied to the diffuse component of the shader.
+
+**Simple Saturation** reverts the behavior of the Saturation slider in the Simple Adjustments panel back to its pre-1.3.0 behavior, making it just be a pure saturation adjustment.
 &nbsp;  
 &nbsp; 
 
